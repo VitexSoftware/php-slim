@@ -1,0 +1,20 @@
+Source: php-slim
+Section: php
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://www.slimframework.com/
+Vcs-Git: https://github.com/VitexSoftware/php-slim.git
+Vcs-Browser: https://github.com/VitexSoftware/php-slim
+Rules-Requires-Root: no
+
+Package: php-slim
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, php-common, php-pimple, php-nikic-fast-route, php-psr-container, php-psr-http-message
+Description: PHP micro framework for quick and simple web applications and APIs
+ Slim is a PHP micro framework that helps you quickly write simple yet
+ powerful web applications and APIs. At its core, Slim is a dispatcher
+ that receives an HTTP request, invokes an appropriate callback
+ routine, and returns an HTTP response.
