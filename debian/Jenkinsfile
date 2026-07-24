@@ -1,8 +1,10 @@
 #!groovy
 
-// Backport for distros that lack php-slim in official repos.
-// Trixie already ships it natively, so we only build for bookworm/jammy/noble.
-String[] distributions = ['debian:bookworm', 'ubuntu:jammy', 'ubuntu:noble']
+// Trixie ships its own php-slim (Slim 3), but MultiFlexi needs Slim 4
+// (php-di-slim-bridge requires Slim\Interfaces\AdvancedCallableResolverInterface,
+// only present in Slim 4), so we override it here too. bookworm/jammy/noble
+// are backports for distros that lack php-slim in official repos at all.
+String[] distributions = ['debian:trixie', 'debian:bookworm', 'ubuntu:jammy', 'ubuntu:noble']
 
 String vendor = 'vitexsoftware'
 
