@@ -12,7 +12,7 @@ Rules-Requires-Root: no
 Package: php-slim
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}, php-common, php-pimple, php-nikic-fast-route, php-psr-container, php-psr-http-message
+Depends: ${misc:Depends}, php-common, php-nikic-fast-route, php-psr-container, php-psr-http-message, php-psr-http-factory, php-psr-http-server-handler, php-psr-http-server-middleware, php-psr-log
 Description: PHP micro framework for quick and simple web applications and APIs
  Slim is a PHP micro framework that helps you quickly write simple yet
  powerful web applications and APIs. At its core, Slim is a dispatcher

@@ -1,3 +1,13 @@
+php-slim (4.15.2~trixie) trixie; urgency=medium
+
+  * Upgrade from Slim 3.12.5 to Slim 4.15.2
+  * Drop php-pimple dependency (Slim 4 uses PSR-11 containers)
+  * Add php-psr-http-factory, php-psr-http-server-handler,
+    php-psr-http-server-middleware, php-psr-log dependencies
+  * Rewrite Debian classmap autoloader for Slim 4 class layout (72 classes)
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Sat, 27 Jun 2026 10:30:00 +0200
+
 php-slim (3.12.5-1) bookworm; urgency=medium
 
   * Backport of Debian trixie package for bookworm/jammy/noble

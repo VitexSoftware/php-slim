@@ -1,0 +1,6 @@
+/debian/.debhelper/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/php-slim.debhelper.log
+/debian/php-slim.substvars
+/debian/php-slim/
