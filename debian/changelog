@@ -1,3 +1,20 @@
+php-slim (4.15.3) trixie; urgency=medium
+
+  * Fix version format: previous entry baked '~trixie' into the base
+    changelog version itself. The MultiFlexi Jenkinsfile.release build
+    appends its own '.BUILD_NUMBER~distroCode' suffix per distro
+    (bookworm/jammy/noble/trixie), so a base version already containing
+    '~trixie' produced malformed versions like
+    '4.15.2~trixie.1~bookworm' - the publish pipeline's aptly repo-name
+    parser expects a plain distro suffix (e.g. 'bookworm-main-
+    multiflexi'), so every distro failed to publish
+    ('local repo with name trixie.1~bookworm-main-multiflexi not
+    found'). Use a clean semver base version, matching every other
+    MultiFlexi-published package (php-di-slim-bridge, multiflexi-api,
+    multiflexi-server, etc.).
+
+ -- vitex <info@vitexsoftware.cz>  Sun, 30 Aug 2026 20:24:25 +0200
+
 php-slim (4.15.2~trixie) trixie; urgency=medium
 
   * Upgrade from Slim 3.12.5 to Slim 4.15.2
