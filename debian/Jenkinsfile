@@ -4,7 +4,8 @@
 // (php-di-slim-bridge requires Slim\Interfaces\AdvancedCallableResolverInterface,
 // only present in Slim 4), so we override it here too. bookworm/jammy/noble
 // are backports for distros that lack php-slim in official repos at all.
-String[] distributions = ['debian:trixie', 'debian:bookworm', 'ubuntu:jammy', 'ubuntu:noble']
+String[] distributions = ['debian:trixie', 'debian:bookworm', 'ubuntu:jammy', 'ubuntu:noble',
+            'debian:forky',]
 
 String vendor = 'vitexsoftware'
 
@@ -20,6 +21,7 @@ properties([
 node() {
     ansiColor('xterm') {
         stage('SCM Checkout') {
+            sh 'sudo chown -R jenkins:jenkins . 2>/dev/null || true'
             checkout scm
         }
     }
@@ -41,6 +43,7 @@ distributions.each { distro ->
         node {
             ansiColor('xterm') {
                 stage('Checkout ' + distroName) {
+                    sh 'sudo chown -R jenkins:jenkins . 2>/dev/null || true'
                     checkout scm
                     def imageName = vendor + '/' + distro
                     buildImage = docker.image(imageName)
